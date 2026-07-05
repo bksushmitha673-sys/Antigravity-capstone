@@ -1,0 +1,330 @@
+/* ==========================================================================
+   src/index.css
+   Root layout + structural styling + component classes
+   Tailwind v4 + Vite
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS (CSS custom properties)
+   -------------------------------------------------------------------------- */
+:root {
+  --bg-gradient-start: #1e1b4b;
+  --bg-gradient-end: #030712;
+
+  --surface-card: rgba(30, 27, 75, 0.35);
+  --surface-card-hover: rgba(30, 27, 75, 0.55);
+  --border-default: rgba(148, 163, 184, 0.15);
+  --border-hover: rgba(129, 140, 248, 0.45);
+
+  --accent-indigo: #6366f1;
+  --accent-indigo-strong: #818cf8;
+  --accent-indigo-glow: rgba(99, 102, 241, 0.45);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-input: 0.65rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. BASE / ROOT LAYOUT
+   -------------------------------------------------------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-gradient-end);
+  background-image: radial-gradient(
+    circle at top,
+    var(--bg-gradient-start) 0%,
+    var(--bg-gradient-end) 65%
+  );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-indigo-strong);
+  outline-offset: 2px;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: var(--accent-indigo-glow);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. APP CONTAINER
+   -------------------------------------------------------------------------- */
+.app-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   5. GLASS PANEL — shared card/surface primitive
+   -------------------------------------------------------------------------- */
+.glass-panel {
+  background-color: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  transition: border-color 180ms ease, box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   6. HEADER
+   -------------------------------------------------------------------------- */
+.header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-title h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #c7d2fe 0%, #818cf8 50%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.header-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   7. MAIN GRID (split-panel layout)
+   -------------------------------------------------------------------------- */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+.workflow-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. FORM CONTROLS
+   -------------------------------------------------------------------------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background-color: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-input);
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-indigo-strong);
+  box-shadow: 0 0 0 3px var(--accent-indigo-glow);
+}
+
+textarea.form-input {
+  resize: vertical;
+}
+
+/* --------------------------------------------------------------------------
+   9. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--radius-input);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    box-shadow 150ms ease, transform 120ms ease;
+  line-height: 1.4;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--accent-indigo);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-indigo-strong);
+  box-shadow: 0 0 20px 2px var(--accent-indigo-glow);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+  background-color: var(--surface-card-hover);
+}
+
+/* --------------------------------------------------------------------------
+   10. PULSE INDICATORS (agent status dots)
+   -------------------------------------------------------------------------- */
+.pulse-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.pulse-indigo {
+  background-color: #6366f1;
+  box-shadow: 0 0 6px 2px rgba(99, 102, 241, 0.5);
+  animation: pulse-glow-indigo 1.5s ease-in-out infinite;
+}
+
+.pulse-amber {
+  background-color: #f59e0b;
+  box-shadow: 0 0 6px 2px rgba(245, 158, 11, 0.5);
+  animation: pulse-glow-amber 1.5s ease-in-out infinite;
+}
+
+.pulse-green {
+  background-color: #10b981;
+  box-shadow: 0 0 6px 2px rgba(16, 185, 129, 0.4);
+}
+
+@keyframes pulse-glow-indigo {
+  0%, 100% { box-shadow: 0 0 6px 2px rgba(99, 102, 241, 0.3); }
+  50% { box-shadow: 0 0 14px 4px rgba(99, 102, 241, 0.6); }
+}
+
+@keyframes pulse-glow-amber {
+  0%, 100% { box-shadow: 0 0 6px 2px rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 0 14px 4px rgba(245, 158, 11, 0.6); }
+}
+
+/* --------------------------------------------------------------------------
+   11. CUSTOM SCROLLBAR
+   -------------------------------------------------------------------------- */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 10px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* General scrollbar styling for overflow areas */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
